@@ -20,5 +20,36 @@ model User {
   imageUrl    String
   createdAt   DateTime   @default(now())
 
+  profile     UserProfile?
+
   @@map("user")
+}
+
+enum ActivityLevel {
+  sedentary
+  moderate
+  active
+
+  @@map("activity_level")
+}
+
+enum Climate {
+  dry
+  humid
+  temperate
+
+  @@map("climate")
+}
+
+model UserProfile {
+  id                String        @id @default(uuid())
+  userId            String        @unique
+  user              User          @relation(fields: [userId], references: [id])
+  activityLevel     ActivityLevel
+  climate           Climate
+  dietaryPreference String?
+  hydrationGoal     String?
+  updatedAt         DateTime?     @default(now()) @updatedAt
+
+  @@map("user_profiles")
 }
