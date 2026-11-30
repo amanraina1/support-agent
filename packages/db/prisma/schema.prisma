@@ -13,14 +13,15 @@ datasource db {
 }
 
 model User {
-  id          String      @id     @default(uuid())
-  name        String
-  email       String
-  password    String?
-  imageUrl    String
-  createdAt   DateTime   @default(now())
+  id            String      @id     @default(uuid())
+  name          String
+  email         String
+  password      String?
+  imageUrl      String
+  createdAt     DateTime   @default(now())
 
-  profile     UserProfile?
+  profile       UserProfile?
+  conversations Conversation[]
 
   @@map("user")
 }
@@ -52,4 +53,32 @@ model UserProfile {
   updatedAt         DateTime?     @default(now()) @updatedAt
 
   @@map("user_profiles")
+}
+
+enum Sender {
+  user
+  assistant
+
+  @@map("sender")
+}
+
+model Message {
+  id             Int          @id @default(autoincrement())
+  text           String
+  sender         Sender
+  createdAt      DateTime?    @default(now())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@map("messages")
+}
+
+model Conversation {
+  id        String    @id @default(uuid())
+  userId    String?
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime? @default(now())
+  messages  Message[]
+
+  @@map("conversation")
 }

@@ -7,7 +7,8 @@
     "typecheck": "bun check"
   },
   "exports": {
-    "./client": "./lib/prisma.ts"
+    "./client": "./lib/prisma.ts",
+    "./types": "./generated/prisma/enums.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
