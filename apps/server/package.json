@@ -22,6 +22,7 @@
     "typescript": "^7"
   },
   "dependencies": {
+    "@repo/redis": "*",
     "@repo/db": "*",
     "@repo/zod": "*",
     "bcrypt": "^6.0.0",
