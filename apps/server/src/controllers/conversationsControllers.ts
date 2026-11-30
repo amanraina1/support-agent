@@ -2,10 +2,8 @@ import { prisma as db } from "@repo/db/client";
 import type { Request, Response } from "express";
 import { AppError } from "../utils/errorClasses";
 import { messageSchema } from "@repo/zod";
-// import { conversationsTable, messagesTable } from "@repo/db/schema";
-// import { generateResponse } from "../ai";
+import { generateResponse } from "../ai";
 import { getRecentConversationMessages } from "../services/db/conversationsServices";
-// import { eq } from "drizzle-orm";
 
 export const listConversations = async (req: Request, res: Response) => {
   const userId = (req as Request & { user?: { id: string } }).user?.id;
@@ -42,6 +40,10 @@ export const userQuery = async (req: Request, res: Response) => {
       throw new AppError("Conversation not found", 404);
     }
   }
+
+  const response = await generateResponse(conversationId!, inputs.data.text, userId);
+
+  res.status(200).json({ success: true, data: response, conversationId });
 };
 
 export const getConversationMessages = async (req: Request, res: Response) => {

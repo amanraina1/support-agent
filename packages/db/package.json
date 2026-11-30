@@ -7,6 +7,7 @@
     "typecheck": "bun check"
   },
   "exports": {
+    ".": "./generated/prisma/client.ts",
     "./client": "./lib/prisma.ts",
     "./types": "./generated/prisma/enums.ts"
   },

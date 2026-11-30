@@ -53,3 +53,37 @@ export const createOrderSchema = z.object({
   discount: z.number().min(0),
   total: z.number().min(0),
 });
+
+export const createProductSchema = z.object({
+  name: z.string().trim().min(1),
+  description: z.string().trim().min(1),
+  price: z.number().min(0),
+  imageUrl: z.string().trim().min(1),
+  seller: z.string().trim().min(1),
+  sellerEmail: z.string().email(),
+  sellerRating: z.number().min(0).max(5),
+  sellerReviews: z.array(z.string().trim()).min(1),
+  category: z.string().trim().min(1),
+  subCategory: z.string().trim().min(1),
+  rating: z.number().min(0).max(5),
+  reviews: z.array(z.string().trim()).min(1),
+});
+
+const embeddingSchema = z.object({
+  type: z.enum(["product", "order"]),
+  id: z.string(),
+});
+
+export const aiResponseSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("answer"),
+    response: z.string(),
+    embeddings: z.array(embeddingSchema).max(6).optional(),
+  }),
+  z.object({
+    type: z.literal("ambiguity"),
+    response: z.string(),
+    id_array: z.array(z.string()).max(4),
+    resourceType: z.enum(["product", "order"]),
+  }),
+]);
