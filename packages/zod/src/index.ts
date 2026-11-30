@@ -27,3 +27,29 @@ export const messageSchema = z.object({
     .max(1000, "Message must be less than 1000 characters"),
   conversationId: z.string().optional().nullable(),
 });
+
+export const createOrderSchema = z.object({
+  products: z
+    .array(
+      z.object({
+        productId: z.string().trim().min(1),
+        quantity: z.number().min(1),
+        unitPrice: z.number().min(0),
+        lineTotal: z.number().min(0),
+      })
+    )
+    .min(1),
+  shippingAddress: z.string().trim().min(1),
+  shippingStatus: z.string().trim().min(1),
+  deliveryDate: z.coerce.date(),
+  deliveryTime: z.string().trim().min(1),
+  deliveryInstructions: z.string().trim().min(1),
+  paymentStatus: z.string().trim().min(1),
+  paymentMethod: z.string().trim().min(1),
+  paymentDate: z.coerce.date(),
+  totalPrice: z.number().min(0),
+  tax: z.number().min(0),
+  shipping: z.number().min(0),
+  discount: z.number().min(0),
+  total: z.number().min(0),
+});

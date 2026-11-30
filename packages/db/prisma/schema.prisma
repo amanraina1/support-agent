@@ -82,3 +82,60 @@ model Conversation {
 
   @@map("conversation")
 }
+
+model Product {
+  id            String      @id @default(uuid())
+  name          String
+  description   String
+  price         Decimal
+  imageUrl      String
+  seller        String
+  sellerEmail   String
+  sellerRating  Decimal
+  sellerReviews String[]
+  category      String
+  subCategory   String
+  rating        Decimal
+  reviews       String[]
+  createdAt     DateTime?   @default(now())
+
+  orderItems    OrderItem[]
+
+  @@map("products")
+}
+
+model Order {
+  id                   String      @id @default(uuid())
+  shippingAddress      String
+  shippingStatus       String
+  deliveryDate         DateTime
+  deliveryTime         String
+  deliveryInstructions String
+  paymentStatus        String
+  paymentMethod        String
+  paymentDate          DateTime
+  totalPrice           Decimal
+  tax                  Decimal
+  shipping             Decimal
+  discount             Decimal
+  total                Decimal
+  createdAt            DateTime?   @default(now())
+
+  items                OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String    @id @default(uuid())
+  orderId   String
+  order     Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int       @default(1)
+  unitPrice Decimal
+  lineTotal Decimal
+  createdAt DateTime? @default(now())
+
+  @@map("order_items")
+}

@@ -30,6 +30,19 @@ export async function incrementFixedWindow({
   }
 }
 
+export async function rateLimitUserQuery(req: Request) {
+  const userId = (req as Request & { user: { id: string } }).user?.id ?? null;
+  const key = userId ? `rl:user-query:${userId}` : `rl:user-query:ip:${(req as any).ip ?? req.socket?.remoteAddress ?? "unknown"}`;
+  return rateLimitByKey(key, RATE_LIMITS.userQuery);
+}
+
+export async function rateLimitCreateOrder() {
+  return incrementFixedWindow({
+    key: "rl:create-order:global",
+    ...RATE_LIMITS.createOrder,
+  });
+}
+
 export async function rateLimitByKey(key: string, config: { windowSeconds: number, max: number }) {
   return incrementFixedWindow({
     key,

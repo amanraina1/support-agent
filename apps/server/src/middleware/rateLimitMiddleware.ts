@@ -1,6 +1,8 @@
 import {
+  rateLimitCreateOrder,
   rateLimitProfileUpdate,
   rateLimitSignIn,
+  rateLimitUserQuery,
 } from "../services/redis/rateLimit";
 import type { Request, Response, NextFunction } from "express";
 import { AppError } from "../utils/errorClasses";
@@ -27,6 +29,7 @@ function makeRateLimitMiddleware(
     }
   };
 }
-
+export const rateLimitCreateOrderMw = makeRateLimitMiddleware(rateLimitCreateOrder);
+export const rateLimitUserQueryMw = makeRateLimitMiddleware((req: Request) => rateLimitUserQuery(req));
 export const rateLimitProfileUpdateMw = makeRateLimitMiddleware((req: Request) => rateLimitProfileUpdate(req));
 export const rateLimitSignInMw = makeRateLimitMiddleware((req: Request) => rateLimitSignIn(req));
