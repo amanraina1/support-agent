@@ -7,6 +7,7 @@ import { tools, toolRunner } from "./tools";
 import { openaiClient } from "./client";
 import { aiResponseSchema } from "@repo/zod";
 import { AppError } from "../utils/errorClasses";
+import type { ChatCompletionMessageParam } from "openai/resources/chat/completions";
 
 export const generateResponse = async (
   conversationId: string,
@@ -20,7 +21,7 @@ export const generateResponse = async (
       ? `\n\nThe current user id is ${userId}. Use getUserProfile tool with userId parameter when the user asks about hydration, lifestyle, or personalized advice.`
       : `\n\nThe user is not logged in (no userId in context). Do NOT call getUserProfile or updateUserProfile. For requests about personalised hydration/lifestyle advice, respond that they can log in for that, and offer help with products, orders, shipping, or general tips. Help with everything else (products, orders, policies, general hydration) without requiring login.`;
 
-    const messages = [
+    const messages: ChatCompletionMessageParam[] = [
       { role: "system", content: systemPrompt + userContext },
       ...history.map((message) => ({
         role: message.sender,
